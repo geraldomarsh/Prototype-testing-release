@@ -49,20 +49,20 @@
     if (!r.open && !view.result) { root.hidden = true; return; }
     root.hidden = false;
     if (!r.open) {                        // final team, shown to everyone
-      root.innerHTML = '<p class="eyebrow">⭐ TEAM OF THE WEEK · PICKS CLOSED</p><h2>The people\'s four · ' + esc(view.result.formation) + "</h2>" +
+      root.innerHTML = '<p class="eyebrow">⭐ TEAM OF THE YEAR · PICKS CLOSED</p><h2>The people\'s four · ' + esc(view.result.formation) + "</h2>" +
         '<p class="tiny muted">Chosen by ' + view.result.picks + " member" + (view.result.picks === 1 ? "" : "s") + (view.result.tie ? ". Level on votes for the last spot, so the higher rating got it" : "") + ".</p>" +
         '<div class="totw-layout">' + pitchHTML(view.result.formation, view.result.slots, false) + "</div>";
       return;
     }
     if (!view.me) {
-      root.innerHTML = '<p class="eyebrow">⭐ TEAM OF THE WEEK</p><h2>Pick your TEAM OF THE WEEK</h2><p class="muted">Sign in with your access code at the top of the page to build your Team of the Week. 🔒 Picks stay secret until the manager closes the round.</p>';
+      root.innerHTML = '<p class="eyebrow">⭐ TEAM OF THE YEAR</p><h2>Pick your TEAM OF THE YEAR</h2><p class="muted">Sign in with your access code at the top of the page to build your Team of the YEAR. 🔒 Picks stay secret until the admin closes the round.</p>';
       return;
     }
     var placed = {}; slots.forEach(function (id) { if (id) placed[id] = 1; });
     var cards = slots.map(function (id) { return id ? byId(id) : null; });
     var pool = view.options.filter(function (o) { return !placed[o.id]; });
     var full = slots.every(Boolean);
-    root.innerHTML = '<p class="eyebrow">⭐ TEAM OF THE WEEK · PICKS OPEN</p><h2>Pick your starting four</h2>' +
+    root.innerHTML = '<p class="eyebrow">⭐ TEAM OF THE YEAR · PICKS OPEN</p><h2>Pick your starting four</h2>' +
       '<p class="tiny muted">Choose a formation, then drag players onto the pitch (or tap a player, then tap a spot). You can\'t pick yourself. Your team stays secret until the manager closes the round' + (view.myPick ? ". You can change yours until then" : "") + ".</p>" +
       '<div class="tw-formations" role="group" aria-label="Formation">' + view.formations.map(function (f) { return '<button type="button" data-f="' + f + '" aria-pressed="' + (f === formation) + '">' + f + "</button>"; }).join("") + "</div>" +
       '<div class="totw-layout has-pool">' + pitchHTML(formation, cards, true) +
