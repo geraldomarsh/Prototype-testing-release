@@ -146,7 +146,7 @@
     saving = true; setMsg(""); render();
     api("/team-week", { method: "POST", body: { formation: formation, slots: slots } }).then(function (d) {
       saving = false; view = d; setMsg("Saved ✓ You can change it until the manager closes the round."); render();
-      if (window.showToast) window.showToast("Team of the Week locked in ⭐");
+      if (window.showToast) window.showToast("Team of the Year locked in ⭐");
     }).catch(function (err) { saving = false; setMsg(err.message, true); render(); if (err.status === 401) load(); });
   }
 
